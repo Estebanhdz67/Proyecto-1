@@ -54,4 +54,49 @@ public abstract class Partido implements Serializable {
 		}
 		this.estadisticas.add(estadisticaConjunto);
 	}
+
+	/**
+	 * Indica si el equipo jugo este partido.
+	 */
+	public abstract boolean participa(Equipo equipo);
+
+	/**
+	 * Resultado del partido visto desde un equipo: "Victoria", "Derrota",
+	 * "Empate" o null si todavia no hay marcador o el equipo no jugo.
+	 */
+	public abstract String resultadoPara(Equipo equipo);
+
+	/**
+	 * Convierte un marcador como "2-1" o "2:1" en {2, 1}.
+	 * Devuelve null si no hay marcador o no tiene ese formato.
+	 */
+	protected int[] leerMarcador() {
+		if(this.marcador == null) {
+			return null;
+		}
+		String[] valores = this.marcador.trim().split("[-:]");
+		if(valores.length != 2) {
+			return null;
+		}
+		try {
+			int primero = Integer.parseInt(valores[0].trim());
+			int segundo = Integer.parseInt(valores[1].trim());
+			if(primero < 0 || segundo < 0) {
+				return null;
+			}
+			return new int[] {primero, segundo};
+		}catch(NumberFormatException e) {
+			return null;
+		}
+	}
+
+	protected String compararMarcador(int propios, int rival) {
+		if(propios > rival) {
+			return "Victoria";
+		}
+		if(propios < rival) {
+			return "Derrota";
+		}
+		return "Empate";
+	}
 }

@@ -31,4 +31,21 @@ public class EstadisticaFutbol extends EstadisticaConjunto implements Serializab
 	public int getTarjetasRojas() {
 		return tarjetasRojas;
 	}
+
+	@Override
+	public double getValor(String nombreEstadistica) {
+		if(nombreEstadistica.equals("Goles")) {
+			return this.goles;
+		}
+		if(nombreEstadistica.equals("Asistencias")) {
+			return this.asistencias;
+		}
+		if(nombreEstadistica.equals("Tarjetas amarillas")) {
+			return this.tarjetasAmarillas;
+		}
+		if(nombreEstadistica.equals("Tarjetas rojas")) {
+			return this.tarjetasRojas;
+		}
+		return 0;
+	}
 }

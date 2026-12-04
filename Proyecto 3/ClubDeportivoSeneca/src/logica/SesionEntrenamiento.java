@@ -7,6 +7,8 @@ import java.sql.Time;
 import java.util.ArrayList;
 
 public class SesionEntrenamiento implements Serializable {
+	private static final long serialVersionUID = 1L;
+
 	private Date fecha;
 	private Time hora;
 	private int duracion;
@@ -75,5 +77,31 @@ public class SesionEntrenamiento implements Serializable {
 			}
 		}
 		throw new Exception("El socio no esta convocado");
+	}
+
+	/**
+	 * Convocados que llegaron (a tiempo o tarde).
+	 */
+	public int contarPresentes() {
+		int presentes = 0;
+		for(AsistenciaEntrenamiento asistenciaEntrenamiento : this.asistencias) {
+			if(asistenciaEntrenamiento.getEstado().equals("Asistio") || asistenciaEntrenamiento.getEstado().equals("Tarde")) {
+				presentes++;
+			}
+		}
+		return presentes;
+	}
+
+	/**
+	 * Convocados a los que ya se les registro asistencia (no estan pendientes).
+	 */
+	public int contarAsistenciasRegistradas() {
+		int registradas = 0;
+		for(AsistenciaEntrenamiento asistenciaEntrenamiento : this.asistencias) {
+			if(!asistenciaEntrenamiento.getEstado().equals("Pendiente")) {
+				registradas++;
+			}
+		}
+		return registradas;
 	}
 }

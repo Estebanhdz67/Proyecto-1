@@ -1,9 +1,9 @@
-package pruebas;
+package test;
 
 import javax.swing.SwingUtilities;
 import java.sql.Date;
 import logica.ClubDeportivoSeneca;
-import presentacion.grafica.PanelGraficas;
+import presentacion.visualizaciones.PanelGraficas;
 import presentacion.grafica.PanelInicio;
 
 public class PruebaInterfazP3 {

@@ -6,6 +6,8 @@ import java.sql.Date;
 import java.sql.Time;
 
 public class Reserva implements Serializable {
+	private static final long serialVersionUID = 1L;
+
 	private Date fecha;
 	private Time horaInicio;
 	private Time horaFin;
@@ -90,5 +92,13 @@ public class Reserva implements Serializable {
 			return false;
 		}
 		return this.horaInicio.before(otra.getHoraFin())&&otra.getHoraInicio().before(this.horaFin);
+	}
+
+	/**
+	 * Duracion de la reserva en horas (por ejemplo 1.5 para hora y media).
+	 */
+	public double calcularHoras() {
+		long milisegundos = this.horaFin.getTime() - this.horaInicio.getTime();
+		return milisegundos / 3600000.0;
 	}
 }

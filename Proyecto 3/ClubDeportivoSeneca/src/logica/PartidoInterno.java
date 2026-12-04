@@ -33,4 +33,27 @@ public class PartidoInterno extends Partido implements Serializable {
 	public Equipo getVisitante() {
 		return visitante;
 	}
+
+	@Override
+	public boolean participa(Equipo equipo) {
+		return this.local.getNombre().equals(equipo.getNombre()) || this.visitante.getNombre().equals(equipo.getNombre());
+	}
+
+	/**
+	 * El marcador se registra como "golesLocal-golesVisitante".
+	 */
+	@Override
+	public String resultadoPara(Equipo equipo) {
+		int[] marcador = this.leerMarcador();
+		if(marcador == null) {
+			return null;
+		}
+		if(this.local.getNombre().equals(equipo.getNombre())) {
+			return this.compararMarcador(marcador[0], marcador[1]);
+		}
+		if(this.visitante.getNombre().equals(equipo.getNombre())) {
+			return this.compararMarcador(marcador[1], marcador[0]);
+		}
+		return null;
+	}
 }

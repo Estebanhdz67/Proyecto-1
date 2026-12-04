@@ -19,4 +19,15 @@ public class EstadisticaVoleibol extends EstadisticaConjunto implements Serializ
 	public int getBloqueos() {
 		return bloqueos;
 	}
+
+	@Override
+	public double getValor(String nombreEstadistica) {
+		if(nombreEstadistica.equals("Aces")) {
+			return this.aces;
+		}
+		if(nombreEstadistica.equals("Bloqueos")) {
+			return this.bloqueos;
+		}
+		return 0;
+	}
 }

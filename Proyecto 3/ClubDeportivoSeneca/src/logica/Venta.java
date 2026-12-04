@@ -6,6 +6,8 @@ import java.sql.Date;
 import java.util.ArrayList;
 
 public abstract class Venta implements Serializable {
+	private static final long serialVersionUID = 1L;
+
 	private Date fecha;
 	private double subtotal;
 	private double descuento;
@@ -81,4 +83,23 @@ public abstract class Venta implements Serializable {
 	public void setTotal(double total) {
 		this.total = total;
 	}
+
+	/**
+	 * Solo se usa desde la logica para cargar ventas de dias anteriores
+	 * (datos historicos). Desde la interfaz no se puede cambiar la fecha.
+	 */
+	void setFecha(Date fecha) {
+		this.fecha = fecha;
+	}
+
+	/**
+	 * Valor que se queda el club por la venta: el total sin impuestos
+	 * (ni propina, en el caso de la cafeteria).
+	 */
+	public abstract double calcularIngresoNeto();
+
+	/**
+	 * Valor de los impuestos incluidos en el total de la venta.
+	 */
+	public abstract double calcularImpuestos();
 }

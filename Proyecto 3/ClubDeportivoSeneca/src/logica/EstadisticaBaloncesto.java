@@ -19,4 +19,15 @@ public class EstadisticaBaloncesto extends EstadisticaConjunto implements Serial
 	public int getRebotes() {
 		return rebotes;
 	}
+
+	@Override
+	public double getValor(String nombreEstadistica) {
+		if(nombreEstadistica.equals("Puntos")) {
+			return this.puntos;
+		}
+		if(nombreEstadistica.equals("Rebotes")) {
+			return this.rebotes;
+		}
+		return 0;
+	}
 }

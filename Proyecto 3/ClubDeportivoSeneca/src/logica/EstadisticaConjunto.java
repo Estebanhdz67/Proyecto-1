@@ -18,4 +18,10 @@ public abstract class EstadisticaConjunto implements Serializable {
 	public Partido getPartido() {
 		return partido;
 	}
+
+	/**
+	 * Valor de una estadistica por su nombre (uno de los que devuelve
+	 * getEstadisticasDisponibles del deporte). Si no existe, devuelve 0.
+	 */
+	public abstract double getValor(String nombreEstadistica);
 }

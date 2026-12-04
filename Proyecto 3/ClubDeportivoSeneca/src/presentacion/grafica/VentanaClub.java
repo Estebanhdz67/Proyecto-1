@@ -10,6 +10,7 @@ import logica.Empleado;
 import logica.Socio;
 import logica.Usuario;
 import logica.ClubDeportivoSeneca;
+import presentacion.visualizaciones.PanelGraficas;
 
 public class VentanaClub extends JFrame {
     private ClubDeportivoSeneca club;

@@ -23,4 +23,10 @@ public abstract class DeporteConjunto implements Serializable {
 	public String toString() {
 		return this.nombre;
 	}
+
+	/**
+	 * Estadisticas de desempeno que se registran en este deporte
+	 * (por ejemplo goles en futbol o aces en voleibol).
+	 */
+	public abstract String[] getEstadisticasDisponibles();
 }

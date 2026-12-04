@@ -5,6 +5,7 @@ import java.sql.Time;
 import java.util.ArrayList;
 import java.util.HashMap;
 
+import logica.graficas.GeneradorDatosGraficas;
 import persistencia.ArchivoPlano;
 import persistencia.ArchivoSerializable;
 
@@ -236,6 +237,7 @@ public class ClubDeportivoSeneca {
 		}
 
 		partidoPractica.validarResultado(ganador, perdedor);
+		partidoPractica.registrarGanador(ganador, perdedor);
 		partidoPractica.setResultado(resultado);
 		partidoPractica.actualizarRankingSencillos(ganador, perdedor);
 	}
@@ -1235,5 +1237,48 @@ public class ClubDeportivoSeneca {
 			texto+=equipo+"\n";
 		}
 		return texto;
+	}
+
+	// ------------------------------------------------------------------
+	// Proyecto 3: consultas para las graficas
+	// ------------------------------------------------------------------
+
+	/**
+	 * Punto de entrada de la interfaz para pedir los datos de las graficas.
+	 * Cada llamada trabaja sobre la informacion actual del club.
+	 */
+	public GeneradorDatosGraficas getGeneradorGraficas() {
+		return new GeneradorDatosGraficas(this);
+	}
+
+	public HashMap<String, Competencia> getCompetencias() {
+		return competencias;
+	}
+
+	public HashMap<String, DisciplinaIndividual> getDisciplinas() {
+		return disciplinas;
+	}
+
+	public ArrayList<PartidoPractica> getPartidosPractica() {
+		return partidosPractica;
+	}
+
+	/**
+	 * Igual que registrarVentaTienda, pero deja la venta con la fecha indicada.
+	 * Se usa para cargar el historico de ventas de dias anteriores.
+	 */
+	public VentaTienda registrarVentaTiendaEnFecha(Date fecha, String comprador, String ubicacion, HashMap<String, Integer> cantidades, String codigo, int puntos) throws Exception {
+		VentaTienda ventaTienda = this.registrarVentaTienda(comprador, ubicacion, cantidades, codigo, puntos);
+		ventaTienda.setFecha(fecha);
+		return ventaTienda;
+	}
+
+	/**
+	 * Igual que registrarVentaCafeteria, pero deja la venta con la fecha indicada.
+	 */
+	public VentaCafeteria registrarVentaCafeteriaEnFecha(Date fecha, String comprador, HashMap<String, Integer> cantidades, double porcentajePropina, int puntos) throws Exception {
+		VentaCafeteria ventaCafeteria = this.registrarVentaCafeteria(comprador, cantidades, porcentajePropina, puntos);
+		ventaCafeteria.setFecha(fecha);
+		return ventaCafeteria;
 	}
 }

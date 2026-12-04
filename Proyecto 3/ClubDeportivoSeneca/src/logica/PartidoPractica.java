@@ -6,6 +6,8 @@ import java.sql.Date;
 import java.util.ArrayList;
 
 public class PartidoPractica implements Serializable {
+	private static final long serialVersionUID = 1L;
+
 	private Date fecha;
 	private String resultado;
 	private String modalidad;
@@ -13,6 +15,8 @@ public class PartidoPractica implements Serializable {
 	private ArrayList<Socio> jugadores;
 	private ArrayList<EstadisticaRaqueta> estadisticas;
 	private boolean resultadoRegistrado;
+	private Socio ganador;
+	private Socio perdedor;
 
 	public PartidoPractica(Date fecha, String resultado, String modalidad, DisciplinaIndividual disciplina) {
 		this.fecha = fecha;
@@ -51,6 +55,47 @@ public class PartidoPractica implements Serializable {
 
 	public ArrayList<EstadisticaRaqueta> getEstadisticas() {
 		return estadisticas;
+	}
+
+	public Socio getGanador() {
+		return ganador;
+	}
+
+	public Socio getPerdedor() {
+		return perdedor;
+	}
+
+	public void registrarGanador(Socio ganador, Socio perdedor) throws Exception {
+		this.validarResultado(ganador, perdedor);
+		this.ganador = ganador;
+		this.perdedor = perdedor;
+	}
+
+	public boolean participa(Socio socio) {
+		for(Socio jugador : this.jugadores) {
+			if(jugador.getIdSocio().equals(socio.getIdSocio())) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/**
+	 * Resultado del partido visto desde un socio: "Victoria", "Derrota" o null
+	 * si el partido no tiene resultado o el socio no fue ganador ni perdedor.
+	 * En practica no hay empates porque siempre se registra un ganador.
+	 */
+	public String resultadoPara(Socio socio) {
+		if(!this.resultadoRegistrado || this.ganador == null || this.perdedor == null) {
+			return null;
+		}
+		if(this.ganador.getIdSocio().equals(socio.getIdSocio())) {
+			return "Victoria";
+		}
+		if(this.perdedor.getIdSocio().equals(socio.getIdSocio())) {
+			return "Derrota";
+		}
+		return null;
 	}
 
 	public void agregarJugador(Socio socio) {
@@ -148,7 +193,7 @@ public class PartidoPractica implements Serializable {
 		if(rg==null||rp==null) {
 			throw new Exception("No existe ranking");
 		}
-		rg.sumarPuntos(20);
-		rp.restarPuntos(20);
+		rg.sumarPuntos(20, this.fecha, "Victoria en partido de practica");
+		rp.restarPuntos(20, this.fecha, "Derrota en partido de practica");
 	}
 }
