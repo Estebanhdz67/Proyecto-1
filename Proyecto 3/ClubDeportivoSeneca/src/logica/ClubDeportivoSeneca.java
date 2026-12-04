@@ -1078,6 +1078,26 @@ public class ClubDeportivoSeneca {
 		return ubicacionEncontrada;
 	}
 
+	public ArrayList<PartidoInterno> getPartidosInternos() {
+		return this.partidosInternos;
+	}
+	public ArrayList<PartidoCompetencia> getPartidosCompetencia() {
+		return this.partidosCompetencia;
+	}
+
+    public HashMap<String, Instalacion> getInstalaciones() {
+        return this.instalaciones;
+    }
+
+    public ArrayList<SolicitudCambioTurno> getSolicitudesCambio() {
+        return this.solicitudes;
+    }
+
+    public ArrayList<SugerenciaProducto> getSugerenciasProducto() {
+        return this.sugerencias;
+    }
+
+
 	public HashMap<String, Usuario> getUsuarios() {
 		return usuarios;
 	}
